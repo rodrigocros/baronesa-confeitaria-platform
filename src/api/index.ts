@@ -14,7 +14,8 @@ dotenv.config();
 const app = express();
 const PORT = parseInt(process.env['PORT'] ?? '3001', 10);
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+const allowedOrigins = (process.env['CORS_ORIGIN'] ?? 'http://localhost:5173').split(',');
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.use('/api/ingredients', ingredientsRouter);
